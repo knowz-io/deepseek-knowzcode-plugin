@@ -1,0 +1,54 @@
+{
+  "name": "dsh-knowzcode",
+  "version": "0.1.0",
+  "description": "KnowzCode TDD workflow for DeepSeek Harness. No MCP.",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "rules",
+    "LICENSE",
+    "README.md",
+    "assets",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "knowz-ai",
+    "Knowz AI",
+    "knowzcode",
+    "tdd"
+  ],
+  "engines": {
+    "node": "^22.19 || >=24",
+    "dsh": ">=0.1.0-rc.6"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "market": {
+      "displayName": "KnowzCode",
+      "icon": "assets/logo.svg",
+      "categories": [
+        "developer-tools"
+      ]
+    }
+  },
+  "author": "Knowz AI <support@knowz.io>",
+  "license": "MIT",
+  "homepage": "https://knowz.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/knowz-io/deepseek-knowzcode-plugin"
+  },
+  "bugs": "https://github.com/knowz-io/deepseek-knowzcode-plugin/issues"
+}
