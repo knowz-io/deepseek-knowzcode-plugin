@@ -20,7 +20,7 @@ If you also want team memory, install **[Knowz](https://github.com/knowz-io/deep
 dsh plugin --profile web add github:knowz-io/deepseek-knowz-plugin
 ```
 
-Then create a `ukz_` key at [https://app.knowz.io/settings/api-keys](https://app.knowz.io/settings/api-keys), set `KNOWZ_API_KEY`, and restart `dsh web`. Do not run `/knowz register` on an existing account — that is not login. Do not paste API keys.
+Then create a `ukz_` key at [https://app.knowz.io/settings/api-keys](https://app.knowz.io/settings/api-keys), set `KNOWZ_API_KEY`, and restart `dsh web`. New accounts are created at https://app.knowz.io/register. Do not paste API keys.
 
 Package id: `dsh-knowzcode`.
 

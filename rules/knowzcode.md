@@ -56,11 +56,12 @@ Every durable candidate — decisions, patterns, gotchas, workarounds — should
 `skip` and `batch` perform no MCP or pending-queue write. Persist only the returned `amend`, `update`, or consolidated `flush`, always passing the configured `vaultId` when Knowz tools exist.
 When MCP is unavailable, keep `batch` in the WorkGroup journal and queue only a required classified persistence action once. Never let insights die in the conversation, and never block the phase on Knowz.
 Use `/knowz-save` as an explicit-save candidate when the Knowz plugin is installed; it still passes through the classifier.
+List the planned vault capture at the last approval gate; approving the gate approves the save and `no capture` skips it. In autonomous mode, when it is not clear which vault or account is meant, queue with `Target Vault: ask`.
 Vault entries are retrieved via semantic search — write detailed, self-contained content. See `knowz-vaults.md` (project root) Content Detail Principle.
 
 ## MCP Configuration
 Knowz MCP is optional. Status may be tracked in `knowzcode/mcp_config.md` and vaults in `knowz-vaults.md` (project root).
 Connect by installing the Knowz plugin (`dsh-knowz`) separately, creating a `ukz_` key at https://app.knowz.io/settings/api-keys, setting `KNOWZ_API_KEY` in the environment or `$DSH_HOME/.credentials.yaml`, and restarting `dsh web`.
 Do not paste API keys in chat.
-Do not run `/knowz register` on an existing Knowz account (that creates a new account).
+New accounts are created at https://app.knowz.io/register. With an existing account, create an API key for it instead of a second account.
 X-Project-Path is in-tenant routing, not isolation. For personal + business tenants: two MCP rows with unique `serverName` values and two env refs. Same URL `https://mcp.knowz.io/mcp` is fine. Duplicate `serverName` fails at load.
