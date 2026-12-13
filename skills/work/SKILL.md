@@ -47,7 +47,7 @@ STOP and await user approval at each gate unless autonomous mode is explicit:
 - After Change Set proposal (1A)
 - After spec drafts (1B)
 - After implementation complete (2A — awaiting audit)
-- After audit results (2B — user decides on gaps)
+- After audit results (2B — user decides on gaps). This gate also lists the planned vault capture; see **Knowledge capture**
 
 TDD is mandatory — no production code without a failing test first.
 
@@ -58,6 +58,10 @@ Every durable candidate — decisions, patterns, gotchas, workarounds — should
 `node knowzcode/context_efficiency_runtime.mjs vault-delta`
 
 `skip` and `batch` perform no MCP or pending-queue write. Persist only a returned `amend`, `update`, or consolidated `flush`, always passing the configured `vaultId` when Knowz tools exist. When MCP is unavailable, keep `batch` in the WorkGroup journal and queue only a required classified persistence action once. Never let insights die in the conversation, and never block the phase on Knowz.
+
+**Show the capture before it happens.** At the last approval gate (after the 2B audit; the combined gate on a Light change), list what will be saved: each title and its target vault. Approving the gate approves the save; `no capture` skips it. Nothing is written to a vault before that gate.
+
+**Write to the right account.** If `knowz-vaults.md` records a **Connection** for the vault that the Knowz tools in this session cannot reach, do not guess: name the problem at the gate, and in autonomous mode queue the capture in `knowz-pending.md` with `Target Vault: ask`. Before a full `update`, read the item again in case someone else changed it.
 
 ## Spawned-agent contract
 
